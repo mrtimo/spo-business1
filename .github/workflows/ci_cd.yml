@@ -48,7 +48,7 @@ jobs:
       - name: Run tests on CI
         run: npm test
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-ci-report-${{ matrix.os }}
@@ -121,7 +121,7 @@ jobs:
         run: npm test
         env:
           URL: ${{ needs.deploy.outputs.page_url }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
